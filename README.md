@@ -131,6 +131,15 @@ erDiagram
     │   │   ├── TokenController.java
     │   │   └── UserController.java
     │   ├── dto/
+    │   │   ├── ApiResponse.java
+    │   │   ├── AuthResponse.java
+    │   │   ├── LoginRequest.java
+    │   │   ├── ProductDTO.java
+    │   │   ├── RefreshTokenRequest.java
+    │   │   ├── RegisterRequest.java
+    │   │   ├── RevokeTokenRequest.java
+    │   │   ├── TokenInfoDTO.java
+    │   │   └── UserDTO.java
     │   ├── entity/
     │   │   ├── Product.java
     │   │   ├── Role.java
@@ -180,3 +189,15 @@ erDiagram
    mvn spring-boot:run
    ```
 3. Trình duyệt tự động mở tại `http://localhost:8082/` để test trực tiếp Login, Decode Nimbus JWT, Refresh Token, Revoke Token và gọi các API được bảo vệ.
+
+---
+
+## 6. Checklist Đạt Đầy Đủ Yêu Cầu Bài Tập
+
+- [x] **Bài tập ví dụ trong bài giảng JWT:** Xác thực & phân quyền Stateless (`SessionCreationPolicy.STATELESS`) với Spring Security 7, `JwtAuthenticationFilter` xác thực `Authorization: Bearer <token>`, đầy đủ API Register, Login, Profile (`/api/users/me`), CRUD Product (`/api/products`), Admin Users (`/api/admin/users`) và giao diện kiểm thử trực quan tại `/`.
+- [x] **Sử dụng thư viện Nimbus JOSE + JWT thay thế JJWT:** Tích hợp `com.nimbusds:nimbus-jose-jwt` (`10.0.2`), triển khai ký & xác thực bằng `JWSHeader` (`HS256`), `JWTClaimsSet` (`sub`, `iss`, `jti`, `iat`, `exp` + custom claims), `SignedJWT`, `MACSigner`, `MACVerifier` (không dùng JJWT).
+- [x] **Quản lý Token (`Refresh Token`, `Revoke Token`) trong Database (`webst10`):**
+  - Lưu cả `ACCESS` và `REFRESH` token trong bảng `tokens` kèm `jti`, `revoked`, `expired`, `expires_at`.
+  - Hỗ trợ **Refresh Token Rotation** (`POST /api/auth/refresh`): thu hồi Refresh Token cũ và cấp cặp Access + Refresh Token mới.
+  - Hỗ trợ **Revoke Token** tức thì (`/api/auth/logout`, `/api/auth/revoke`, `/api/auth/revoke-all`, `/api/tokens/{id}/revoke`, `/api/admin/tokens/{id}/revoke`) và kiểm tra trạng thái thu hồi trong DB tại `JwtAuthenticationFilter`.
+- [x] **Kiểm tra biên dịch:** `mvn clean compile` đạt **BUILD SUCCESS** (Java 21 LTS, MapStruct 1.6.3, Lombok).
