@@ -9,7 +9,7 @@ import org.springframework.web.filter.CharacterEncodingFilter;
 public class EncodingConfig {
 
     @Bean
-    FilterRegistrationBean<CharacterEncodingFilter> characterEncodingFilter() {
+    FilterRegistrationBean<CharacterEncodingFilter> customCharacterEncodingFilter() {
         CharacterEncodingFilter filter = new CharacterEncodingFilter();
         filter.setEncoding("UTF-8");
         filter.setForceEncoding(true);
